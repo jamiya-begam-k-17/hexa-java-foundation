@@ -1,0 +1,57 @@
+package com.hexa;
+
+public class Task1_Search {
+
+    static int linear(int[] a, int key) {
+        for (int i = 0; i < a.length; i++)
+            if (a[i] == key) return i;
+        return -1;
+    }
+
+    static int binary(int[] a, int key) {
+        int low = 0, high = a.length - 1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            if (a[mid] == key) return mid;
+            else if (a[mid] < key) low = mid + 1;
+            else high = mid - 1;
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        int[] a = new int[20000];
+
+        for (int i = 0; i < a.length; i++)
+            a[i] = i + 1;
+
+        int[] keys = new int[1000];
+
+        for (int i = 0; i < 1000; i++)
+            keys[i] = (i + 1) * 20;
+
+        long start = System.nanoTime();
+
+        for (int key : keys)
+            linear(a, key);
+
+        long linearTime = System.nanoTime() - start;
+
+        start = System.nanoTime();
+
+        for (int key : keys)
+            binary(a, key);
+
+        long binaryTime = System.nanoTime() - start;
+
+        System.out.println("Linear Search: " + linearTime + " ns");
+        System.out.println("Binary Search: " + binaryTime + " ns");
+    }
+}
+
+===== OUTPUT ====
+
+Linear Search: (execution time varies) ns
+Binary Search: (execution time varies) ns
