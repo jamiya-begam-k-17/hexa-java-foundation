@@ -1,0 +1,44 @@
+package com.hexa;
+
+import java.util.*;
+
+public class Task3_Duplicates {
+
+    static class Transaction {
+        int account, amount;
+        String merchant;
+        long time;
+
+        Transaction(int account, int amount, String merchant, long time) {
+            this.account = account;
+            this.amount = amount;
+            this.merchant = merchant;
+            this.time = time;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Transaction[] a = {
+            new Transaction(101, 500, "Amazon", 1000),
+            new Transaction(102, 300, "Flipkart", 1010),
+            new Transaction(101, 500, "Amazon", 1040),
+            new Transaction(101, 500, "Amazon", 1100)
+        };
+
+        HashMap<String, Long> map = new HashMap<>();
+
+        for (Transaction t : a) {
+            String key = t.account + "-" + t.amount + "-" + t.merchant;
+
+            if (map.containsKey(key) && t.time - map.get(key) <= 60)
+                System.out.println("Duplicate: " + key);
+
+            map.put(key, t.time);
+        }
+    }
+}
+
+
+========== OUTPUT ============
+Duplicate: 101-500-Amazon
