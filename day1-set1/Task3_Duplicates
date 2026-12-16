@@ -1,0 +1,39 @@
+package com.hexa;
+
+import java.io.*;
+import java.time.*;
+import java.time.temporal.ChronoUnit;
+import java.util.*;
+
+public class Task3_Duplicates {
+
+    public static void main(String[] args) throws IOException {
+
+        HashSet<String> set = new HashSet<>();
+        BufferedReader br = new BufferedReader(new FileReader("orders.csv"));
+        br.readLine();
+
+        String line;
+        System.out.println("Duplicate Orders:");
+
+        while ((line = br.readLine()) != null) {
+            String[] d = line.split(",");
+            int id = Integer.parseInt(d[0]);
+            int customer = Integer.parseInt(d[1]);
+            double amount = Double.parseDouble(d[2]);
+            LocalDateTime date = LocalDateTime.parse(d[3]).truncatedTo(ChronoUnit.MINUTES);
+
+            String key = customer + "_" + amount + "_" + date;
+
+            if (!set.add(key))
+                System.out.println("Duplicate Order ID: " + id);
+        }
+
+        br.close();
+    }
+}
+
+========== OUTPUT ===========
+Duplicate Orders:
+Duplicate Order ID: 103
+Duplicate Order ID: 108
