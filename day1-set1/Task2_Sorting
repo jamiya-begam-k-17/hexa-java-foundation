@@ -1,0 +1,180 @@
+
+package com.hexa;
+
+import java.io.*;
+import java.time.LocalDateTime;
+import java.util.*;
+
+public class Task2_Sorting {
+
+    static ArrayList<Order> loadOrders() throws IOException {
+        ArrayList<Order> a = new ArrayList<>();
+        BufferedReader br = new BufferedReader(new FileReader("orders.csv"));
+        br.readLine();
+        String line;
+
+        while ((line = br.readLine()) != null) {
+            String[] d = line.split(",");
+            a.add(new Order(Integer.parseInt(d[0]), Integer.parseInt(d[1]),
+                    Double.parseDouble(d[2]), LocalDateTime.parse(d[3])));
+        }
+        br.close();
+        return a;
+    }
+
+    static void bubbleSort(ArrayList<Order> a) {
+        for (int i = 0; i < a.size()-1; i++) {
+            for (int j = 0; j < a.size()-i-1; j++) {
+                if (a.get(j).amount < a.get(j+1).amount)
+                    Collections.swap(a, j, j+1);
+            }
+            if (i < 3) {
+                System.out.println("Bubble Pass " + (i+1));
+                printOrders(a);
+            }
+        }
+    }
+
+    static Order[] mergeSort(Order[] a) {
+        if (a.length <= 1) return a;
+
+        int mid = a.length / 2;
+        Order[] left = new Order[mid];
+        Order[] right = new Order[a.length - mid];
+
+        for (int i = 0; i < mid; i++)
+            left[i] = a[i];
+
+        for (int i = mid; i < a.length; i++)
+            right[i-mid] = a[i];
+
+        return merge(mergeSort(left), mergeSort(right));
+    }
+
+    static Order[] merge(Order[] left, Order[] right) {
+        Order[] result = new Order[left.length + right.length];
+        int i = 0, j = 0, k = 0;
+
+        while (i < left.length && j < right.length) {
+            if (left[i].amount >= right[j].amount)
+                result[k++] = left[i++];
+            else
+                result[k++] = right[j++];
+        }
+
+        while (i < left.length) result[k++] = left[i++];
+        while (j < right.length) result[k++] = right[j++];
+
+        return result;
+    }
+
+    static void printOrders(Order[] a) {
+        for (Order o : a) System.out.println(o);
+    }
+
+    static void printOrders(ArrayList<Order> a) {
+        for (Order o : a) System.out.println(o);
+    }
+
+
+	public static void main(String[] args) throws IOException {
+	    ArrayList<Order> orders = loadOrders();
+	    ArrayList<Order> bubble = new ArrayList<>(orders);
+	
+	    long start = System.nanoTime();
+	    bubbleSort(bubble);
+	    long bubbleTime = System.nanoTime() - start;
+	    System.out.println("Bubble Sort: " + bubbleTime + " ns");
+	
+	    start = System.nanoTime();
+	    Order[] merge = mergeSort(orders.toArray(new Order[0]));
+	    long mergeTime = System.nanoTime() - start;
+	    System.out.println("\nMerge Sort Result:");
+	    printOrders(merge);
+	    System.out.println("Merge Sort: " + mergeTime + " ns");
+	
+	    ArrayList<Order> builtin = new ArrayList<>(orders);
+	    start = System.nanoTime();
+	    builtin.sort(Comparator.comparingDouble(o -> -o.amount));
+	    long builtinTime = System.nanoTime() - start;
+	
+	    System.out.println("\nBuilt-in Sort Result:");
+	    printOrders(builtin);
+	    System.out.println("Built-in Sort: " + builtinTime + " ns");
+	
+	    System.out.println("\nWhich is Better?");
+	
+	    if (bubbleTime < mergeTime && bubbleTime < builtinTime)
+	        System.out.println("Bubble Sort is faster.");
+	    else if (mergeTime < builtinTime)
+	        System.out.println("Merge Sort is faster.");
+	    else
+	        System.out.println("Built-in Sort is faster.");
+	}
+
+}
+
+============================= OUTPUT ======================================
+Bubble Pass 1
+Order ID: 101, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:15
+Order ID: 103, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:45
+Order ID: 104, Customer ID: 503, Amount: 4000.0, Date: 2026-12-16T10:32:10
+Order ID: 102, Customer ID: 502, Amount: 1500.0, Date: 2026-12-16T10:31:20
+Order ID: 106, Customer ID: 505, Amount: 3000.0, Date: 2026-12-16T10:34:15
+Order ID: 107, Customer ID: 506, Amount: 1200.0, Date: 2026-12-16T10:35:10
+Order ID: 108, Customer ID: 507, Amount: 5000.0, Date: 2026-12-16T10:36
+Order ID: 109, Customer ID: 508, Amount: 2000.0, Date: 2026-12-16T10:37
+Order ID: 110, Customer ID: 509, Amount: 3500.0, Date: 2026-12-16T10:38
+Order ID: 105, Customer ID: 504, Amount: 750.0, Date: 2026-12-16T10:33
+Bubble Pass 2
+Order ID: 101, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:15
+Order ID: 104, Customer ID: 503, Amount: 4000.0, Date: 2026-12-16T10:32:10
+Order ID: 103, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:45
+Order ID: 106, Customer ID: 505, Amount: 3000.0, Date: 2026-12-16T10:34:15
+Order ID: 102, Customer ID: 502, Amount: 1500.0, Date: 2026-12-16T10:31:20
+Order ID: 108, Customer ID: 507, Amount: 5000.0, Date: 2026-12-16T10:36
+Order ID: 109, Customer ID: 508, Amount: 2000.0, Date: 2026-12-16T10:37
+Order ID: 110, Customer ID: 509, Amount: 3500.0, Date: 2026-12-16T10:38
+Order ID: 107, Customer ID: 506, Amount: 1200.0, Date: 2026-12-16T10:35:10
+Order ID: 105, Customer ID: 504, Amount: 750.0, Date: 2026-12-16T10:33
+Bubble Pass 3
+Order ID: 104, Customer ID: 503, Amount: 4000.0, Date: 2026-12-16T10:32:10
+Order ID: 101, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:15
+Order ID: 106, Customer ID: 505, Amount: 3000.0, Date: 2026-12-16T10:34:15
+Order ID: 103, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:45
+Order ID: 108, Customer ID: 507, Amount: 5000.0, Date: 2026-12-16T10:36
+Order ID: 109, Customer ID: 508, Amount: 2000.0, Date: 2026-12-16T10:37
+Order ID: 110, Customer ID: 509, Amount: 3500.0, Date: 2026-12-16T10:38
+Order ID: 102, Customer ID: 502, Amount: 1500.0, Date: 2026-12-16T10:31:20
+Order ID: 107, Customer ID: 506, Amount: 1200.0, Date: 2026-12-16T10:35:10
+Order ID: 105, Customer ID: 504, Amount: 750.0, Date: 2026-12-16T10:33
+Bubble Sort: 34500200 ns
+
+Merge Sort Result:
+Order ID: 108, Customer ID: 507, Amount: 5000.0, Date: 2026-12-16T10:36
+Order ID: 104, Customer ID: 503, Amount: 4000.0, Date: 2026-12-16T10:32:10
+Order ID: 110, Customer ID: 509, Amount: 3500.0, Date: 2026-12-16T10:38
+Order ID: 106, Customer ID: 505, Amount: 3000.0, Date: 2026-12-16T10:34:15
+Order ID: 101, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:15
+Order ID: 103, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:45
+Order ID: 109, Customer ID: 508, Amount: 2000.0, Date: 2026-12-16T10:37
+Order ID: 102, Customer ID: 502, Amount: 1500.0, Date: 2026-12-16T10:31:20
+Order ID: 107, Customer ID: 506, Amount: 1200.0, Date: 2026-12-16T10:35:10
+Order ID: 105, Customer ID: 504, Amount: 750.0, Date: 2026-12-16T10:33
+Merge Sort: 52200 ns
+
+Built-in Sort Result:
+Order ID: 108, Customer ID: 507, Amount: 5000.0, Date: 2026-12-16T10:36
+Order ID: 104, Customer ID: 503, Amount: 4000.0, Date: 2026-12-16T10:32:10
+Order ID: 110, Customer ID: 509, Amount: 3500.0, Date: 2026-12-16T10:38
+Order ID: 106, Customer ID: 505, Amount: 3000.0, Date: 2026-12-16T10:34:15
+Order ID: 101, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:15
+Order ID: 103, Customer ID: 501, Amount: 2500.0, Date: 2026-12-16T10:30:45
+Order ID: 109, Customer ID: 508, Amount: 2000.0, Date: 2026-12-16T10:37
+Order ID: 102, Customer ID: 502, Amount: 1500.0, Date: 2026-12-16T10:31:20
+Order ID: 107, Customer ID: 506, Amount: 1200.0, Date: 2026-12-16T10:35:10
+Order ID: 105, Customer ID: 504, Amount: 750.0, Date: 2026-12-16T10:33
+Built-in Sort: 3356200 ns
+
+Which is Better?
+Merge Sort is faster.
