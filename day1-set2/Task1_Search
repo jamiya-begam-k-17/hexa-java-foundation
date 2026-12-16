@@ -1,0 +1,64 @@
+package com.hexa;
+
+public class Task1_Search {
+
+    static int binary(int[] a, int key) {
+        int low = 0, high = a.length - 1, count = 0;
+
+        while (low <= high) {
+            count++;
+            int mid = (low + high) / 2;
+
+            if (a[mid] == key) return count;
+            else if (a[mid] < key) low = mid + 1;
+            else high = mid - 1;
+        }
+        return count;
+    }
+
+    static int linear(int[] a, int key) {
+        int count = 0;
+
+        for (int x : a) {
+            count++;
+            if (x == key) break;
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        int[] a = new int[100000];
+
+        for (int i = 0; i < a.length; i++)
+            a[i] = i + 1;
+
+        int best = binary(a, 50000);
+        int worst = binary(a, 1);
+        int total = 0, max = 0, linearTotal = 0;
+
+        for (int i = 0; i < a.length; i++) {
+            int b = binary(a, a[i]);
+            total += b;
+            if (b > max) max = b;
+
+            linearTotal += linear(a, a[i]);
+        }
+
+        System.out.println("Binary Best: " + best);
+        System.out.println("Binary Average: " + (total / 100000.0));
+        System.out.println("Binary Worst: " + max);
+
+        System.out.println("Linear Best: 1");
+        System.out.println("Linear Average: " + (linearTotal / 100000.0));
+        System.out.println("Linear Worst: 100000");
+    }
+}
+
+
+========= OUTPUT ===========
+Binary Best: 1
+Binary Average: 15.68946
+Binary Worst: 17
+Linear Best: 1
+Linear Average: 7050.82704
+Linear Worst: 100000
