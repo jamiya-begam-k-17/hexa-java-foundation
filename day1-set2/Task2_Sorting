@@ -1,0 +1,88 @@
+package com.hexaware;
+
+import java.util.*;
+
+public class Task2_Sorting {
+
+    static class Transaction {
+        int id;
+        String date;
+
+        Transaction(int id, String date) {
+            this.id = id;
+            this.date = date;
+        }
+
+        public String toString() {
+            return id + " - " + date;
+        }
+    }
+
+    static void insertion(Transaction[] a) {
+        for (int i = 1; i < a.length; i++) {
+            Transaction key = a[i];
+            int j = i - 1;
+
+            while (j >= 0 && a[j].date.compareTo(key.date) > 0) {
+                a[j + 1] = a[j];
+                j--;
+            }
+            a[j + 1] = key;
+        }
+    }
+
+    static void mergeSort(Transaction[] a, int l, int r) {
+        if (l >= r) return;
+
+        int m = (l + r) / 2;
+        mergeSort(a, l, m);
+        mergeSort(a, m + 1, r);
+
+        Transaction[] temp = new Transaction[r - l + 1];
+        int i = l, j = m + 1, k = 0;
+
+        while (i <= m && j <= r) {
+            if (a[i].date.compareTo(a[j].date) <= 0)
+                temp[k++] = a[i++];
+            else
+                temp[k++] = a[j++];
+        }
+
+        while (i <= m) temp[k++] = a[i++];
+        while (j <= r) temp[k++] = a[j++];
+
+        for (i = 0; i < temp.length; i++)
+            a[l + i] = temp[i];
+    }
+
+    public static void main(String[] args) {
+        Transaction[] a = {
+            new Transaction(101, "2026-12-16 10:30"),
+            new Transaction(102, "2026-12-16 09:15"),
+            new Transaction(103, "2026-12-16 10:30"),
+            new Transaction(104, "2026-12-16 08:45")
+        };
+
+        Transaction[] b = a.clone();
+
+        insertion(a);
+        System.out.println("Insertion Sort:");
+        for (Transaction t : a) System.out.println(t);
+
+        mergeSort(b, 0, b.length - 1);
+        System.out.println("Merge Sort:");
+        for (Transaction t : b) System.out.println(t);
+    }
+}
+
+======= OUTPUT =======
+Insertion Sort:
+104 - 2026-12-16 08:45
+102 - 2026-12-16 09:15
+101 - 2026-12-16 10:30
+103 - 2026-12-16 10:30
+Merge Sort:
+104 - 2026-12-16 08:45
+102 - 2026-12-16 09:15
+101 - 2026-12-16 10:30
+103 - 2026-12-16 10:30
