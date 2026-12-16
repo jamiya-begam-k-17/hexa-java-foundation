@@ -1,0 +1,75 @@
+package com.hexa;
+
+import java.util.Arrays;
+
+public class Task5_Appointment {
+
+    static class Slot {
+        int start, end;
+
+        Slot(int start, int end) {
+            this.start = start;
+            this.end = end;
+        }
+    }
+
+    static int dp(Slot[] a) {
+        Arrays.sort(a, (x, y) -> x.end - y.end);
+
+        int n = a.length;
+        int[] d = new int[n];
+
+        d[0] = 1;
+
+        for (int i = 1; i < n; i++) {
+            int count = 1;
+
+            for (int j = 0; j < i; j++) {
+                if (a[j].end <= a[i].start)
+                    count = Math.max(count, d[j] + 1);
+            }
+
+            d[i] = count;
+        }
+
+        return d[n - 1];
+    }
+
+    static int greedy(Slot[] a) {
+        Arrays.sort(a, (x, y) -> x.end - y.end);
+
+        int count = 0, lastEnd = -1;
+
+        for (Slot s : a) {
+            if (s.start >= lastEnd) {
+                count++;
+                lastEnd = s.end;
+            }
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+
+        Slot[] a = {
+            new Slot(1, 4),
+            new Slot(3, 5),
+            new Slot(0, 6),
+            new Slot(5, 7),
+            new Slot(8, 9),
+            new Slot(5, 9)
+        };
+
+        Slot[] b = a.clone();
+
+        System.out.println("DP Maximum Appointments: " + dp(a));
+        System.out.println("Greedy Maximum Appointments: " + greedy(b));
+    }
+}
+
+
+===== OUTPUT ====
+
+DP Maximum Appointments: 3
+Greedy Maximum Appointments: 3
