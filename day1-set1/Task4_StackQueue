@@ -1,0 +1,75 @@
+package com.hexa;
+
+import java.util.*;
+
+public class Task4_StackQueue {
+
+    // CUSTOM STACK USING ARRAY
+    static class MyStack {
+        String[] stack = new String[10];
+        int top = -1;
+
+        void push(String data) {
+            stack[++top] = data;
+        }
+
+        String pop() {
+            if (top == -1) return null;
+            return stack[top--];
+        }
+    }
+
+    // CUSTOM QUEUE USING ARRAY
+    static class MyQueue {
+        String[] queue = new String[10];
+        int front = 0, rear = -1;
+
+        void enqueue(String data) {
+            queue[++rear] = data;
+        }
+
+        String dequeue() {
+            if (front > rear) return null;
+            return queue[front++];
+        }
+    }
+
+    public static void main(String[] args) {
+
+        MyStack s = new MyStack();
+        s.push("Order 101");
+        s.push("Order 102");
+        s.push("Order 103");
+
+        System.out.println("Custom Stack Undo: " + s.pop());
+
+        MyQueue q = new MyQueue();
+        q.enqueue("Order 101");
+        q.enqueue("Order 102");
+        q.enqueue("Order 103");
+
+        System.out.println("Custom Queue Dispatch: " + q.dequeue());
+
+        // Built-in equivalents for comparison
+        Stack<String> stack = new Stack<>();
+        stack.push("Order 101");
+        stack.push("Order 102");
+        stack.push("Order 103");
+
+        System.out.println("Built-in Stack Undo: " + stack.pop());
+
+        Queue<String> queue = new ArrayDeque<>();
+        queue.offer("Order 101");
+        queue.offer("Order 102");
+        queue.offer("Order 103");
+
+        System.out.println("Built-in Queue Dispatch: " + queue.poll());
+    }
+}
+
+
+============ OUTPUT ============
+Custom Stack Undo: Order 103
+Custom Queue Dispatch: Order 101
+Built-in Stack Undo: Order 103
+Built-in Queue Dispatch: Order 101
