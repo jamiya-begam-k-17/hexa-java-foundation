@@ -1,0 +1,68 @@
+package com.hexa;
+
+public class Task4_StackQueue {
+
+    static class MyStack {
+        int[] a = new int[5];
+        int top = -1;
+
+        void push(int x) {
+            if (top == 4) System.out.println("Stack Full");
+            else a[++top] = x;
+        }
+
+        int pop() {
+            if (top == -1) return -1;
+            return a[top--];
+        }
+    }
+
+    static class MyQueue {
+        int[] a = new int[5];
+        int front = 0, rear = -1, count = 0;
+
+        void add(int x) {
+            if (count == 5) System.out.println("Queue Full");
+            else {
+                rear = (rear + 1) % 5;
+                a[rear] = x;
+                count++;
+            }
+        }
+
+        int remove() {
+            if (count == 0) return -1;
+
+            int x = a[front];
+            front = (front + 1) % 5;
+            count--;
+            return x;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        MyQueue q = new MyQueue();
+        q.add(101);
+        q.add(102);
+        q.add(103);
+
+        System.out.println("Next Token: " + q.remove());
+        System.out.println("Next Token: " + q.remove());
+
+        MyStack s = new MyStack();
+        s.push(101);
+        s.push(102);
+        s.push(103);
+
+        System.out.println("Recent Patient: " + s.pop());
+        System.out.println("Recent Patient: " + s.pop());
+    }
+}
+
+===== OUTPUT ====
+
+Next Token: 101
+Next Token: 102
+Recent Patient: 103
+Recent Patient: 102
