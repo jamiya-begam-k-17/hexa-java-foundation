@@ -1,0 +1,56 @@
+package com.hexa;
+
+public class Task5_MinMax {
+
+    static int[] divide(int[] a, int l, int r) {
+
+        if (l == r)
+            return new int[]{a[l], a[l]};
+
+        if (r == l + 1)
+            return new int[]{
+                Math.min(a[l], a[r]),
+                Math.max(a[l], a[r])
+            };
+
+        int m = (l + r) / 2;
+
+        int[] left = divide(a, l, m);
+        int[] right = divide(a, m + 1, r);
+
+        return new int[]{
+            Math.min(left[0], right[0]),
+            Math.max(left[1], right[1])
+        };
+    }
+
+    static void brute(int[] a) {
+        int min = a[0], max = a[0];
+
+        for (int x : a) {
+            if (x < min) min = x;
+            if (x > max) max = x;
+        }
+
+        System.out.println("Brute Min: " + min);
+        System.out.println("Brute Max: " + max);
+    }
+
+    public static void main(String[] args) {
+
+        int[] a = {500, 200, 900, 100, 700, 300};
+
+        int[] result = divide(a, 0, a.length - 1);
+
+        System.out.println("Divide Min: " + result[0]);
+        System.out.println("Divide Max: " + result[1]);
+
+        brute(a);
+    }
+}
+
+==== OUTPUT ====
+Divide Min: 100
+Divide Max: 900
+Brute Min: 100
+Brute Max: 900
