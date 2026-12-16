@@ -1,0 +1,43 @@
+package com.hexa;
+
+import java.util.HashSet;
+
+public class Task3_DoubleBooking {
+
+    static class Appointment {
+        int patient, slot;
+
+        Appointment(int patient, int slot) {
+            this.patient = patient;
+            this.slot = slot;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Appointment[] a = {
+            new Appointment(101, 900),
+            new Appointment(102, 1000),
+            new Appointment(101, 900),
+            new Appointment(103, 1100),
+            new Appointment(102, 1000)
+        };
+
+        HashSet<String> set = new HashSet<>();
+
+        for (Appointment x : a) {
+            String key = x.patient + "-" + x.slot;
+
+            if (set.contains(key))
+                System.out.println("Double Booking: " + key);
+            else
+                set.add(key);
+        }
+    }
+}
+
+
+===== OUTPUT ====
+
+Double Booking: 101-900
+Double Booking: 102-1000
