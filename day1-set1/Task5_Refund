@@ -1,0 +1,57 @@
+package com.hexa;
+
+import java.util.Arrays;
+
+public class Task5_Refund {
+
+    // GREEDY APPROACH
+    static int greedy(int amount, int[] coins) {
+        int count = 0;
+
+        for (int coin : coins) {
+            count += amount / coin;
+            amount %= coin;
+        }
+
+        return amount == 0 ? count : -1;
+    }
+
+    // DYNAMIC PROGRAMMING
+    static int dp(int amount, int[] coins) {
+        int[] arr = new int[amount + 1];
+        Arrays.fill(arr, amount + 1);
+        arr[0] = 0;
+
+        for (int i = 1; i <= amount; i++) {
+            for (int coin : coins) {
+                if (coin <= i)
+                    arr[i] = Math.min(arr[i], arr[i-coin] + 1);
+            }
+        }
+
+        return arr[amount] > amount ? -1 : arr[amount];
+    }
+
+    public static void main(String[] args) {
+        int amount = 6;
+        int[] coins = {4, 3, 1};
+
+        System.out.println("Refund Amount: " + amount);
+        System.out.println("Greedy Coins: " + greedy(amount, coins));
+        System.out.println("DP Coins: " + dp(amount, coins));
+
+        System.out.println("\nWhich is Better?");
+        System.out.println("Greedy is faster but may not give the minimum coins.");
+        System.out.println("DP guarantees minimum coins but takes more time.");
+    }
+}
+
+
+====== OUTPUT =======
+Refund Amount: 6
+Greedy Coins: 3
+DP Coins: 2
+
+Which is Better?
+Greedy is faster but may not give the minimum coins.
+DP guarantees minimum coins but takes more time.
